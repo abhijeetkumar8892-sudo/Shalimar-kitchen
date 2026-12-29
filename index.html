@@ -369,7 +369,7 @@
       const amount = Number(totalText.replace('₹', '').trim());
 
       try {
-        const response = await fetch('http://localhost:3000/create-order', {
+        const response = await fetch('https://shalimar-kitchen.onrender.com/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, phone, amount, items: cart })
