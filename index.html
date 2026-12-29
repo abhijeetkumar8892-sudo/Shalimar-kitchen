@@ -384,14 +384,40 @@
 const deliveryOtp = Math.floor(1000 + Math.random() * 9000);
 localStorage.setItem('otp_' + data.order_id, deliveryOtp);
 
-// 2. Customer ko screen par OTP dikhayein
-document.getElementById('pgStatus').innerHTML =
-  `<strong>Delivery OTP: ${deliveryOtp}</strong><br><small>Delivery boy ko yeh OTP batayein</small>`;
+// 2. Customer ko screen par OTP + OTP Fill Box dikhayein
+document.getElementById('pgStatus').innerHTML = `
+  <div style="margin-top:10px; padding:10px; border:1px solid #ddd; border-radius:8px; background:#f9f9f9;">
+    <strong>Delivery OTP: ${deliveryOtp}</strong><br>
+    <small>Delivery boy ko yeh OTP batayein</small>
+    <div style="margin-top:8px; display:flex; gap:6px; justify-content:center;">
+      <input type="text" id="otpVerifyInput" maxlength="4" placeholder="4-digit OTP"
+        style="width:110px; padding:6px; text-align:center; border:1px solid #ccc; border-radius:6px;">
+      <button type="button" onclick="verifyDeliveryOtp('${data.order_id}')"
+        style="padding:6px 12px; background:#28a745; color:#fff; border:none; border-radius:6px; cursor:pointer;">
+        Verify
+      </button>
+    </div>
+    <div id="otpResult" style="margin-top:6px; font-weight:bold;"></div>
+  </div>`;
 
-// 3. Seedha aapke WhatsApp (7717706147) par ready message bhejne ka link kholein
-const waMsg = `Naya Order - Shalimar Kitchen%0AOrder ID: ${data.order_id}%0AAmount: ${totalText}%0ADelivery OTP: ${deliveryOtp}`;
-window.open(`https://wa.me/917717706147?text=${waMsg}`, '_blank');
+// 3. Cart ke saare order items ki list banayein
+let itemsList = '';
+if (typeof cart !== 'undefined' && Array.isArray(cart)) {
+  itemsList = cart.map(item => `${item.name} x${item.qty || item.quantity || 1}`).join('%0A');
+} else {
+  const cartText = document.getElementById('cartItems')?.innerText || '';
+  itemsList = encodeURIComponent(cartText.trim());
+}
 
+// 4. Naye WhatsApp number (9472589891) par complete order bhejein
+const waMsg =
+  `Naya Order - Shalimar Kitchen%0A` +
+  `Order ID: ${data.order_id}%0A` +
+  `Items:%0A${itemsList}%0A` +
+  `Total: ${totalText}%0A` +
+  `Delivery OTP: ${deliveryOtp}`;
+
+window.open(`https://wa.me/919472589891?text=${waMsg}`, '_blank');
         closeCart();
         document.getElementById('pgOverlay').style.display = 'flex';
       } catch (err) {
