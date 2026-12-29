@@ -380,6 +380,17 @@
         document.getElementById('pgAmount').innerText = totalText;
         document.getElementById('pgActions').style.display = 'flex';
         document.getElementById('pgStatus').innerHTML = '';
+        // 1. 4-digit Delivery OTP generate karein
+const deliveryOtp = Math.floor(1000 + Math.random() * 9000);
+localStorage.setItem('otp_' + data.order_id, deliveryOtp);
+
+// 2. Customer ko screen par OTP dikhayein
+document.getElementById('pgStatus').innerHTML =
+  `<strong>Delivery OTP: ${deliveryOtp}</strong><br><small>Delivery boy ko yeh OTP batayein</small>`;
+
+// 3. Seedha aapke WhatsApp (7717706147) par ready message bhejne ka link kholein
+const waMsg = `Naya Order - Shalimar Kitchen%0AOrder ID: ${data.order_id}%0AAmount: ${totalText}%0ADelivery OTP: ${deliveryOtp}`;
+window.open(`https://wa.me/917717706147?text=${waMsg}`, '_blank');
 
         closeCart();
         document.getElementById('pgOverlay').style.display = 'flex';
