@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shalimar Kitchen | Saidnagar, Laheriasarai, Darbhanga</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8f6f2; color: #222; line-height: 1.6; padding-bottom: 80px; }
+
+    /* Navbar */
+    header { background: #1a1412; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 { font-size: 1.25rem; color: #ff9800; letter-spacing: 0.5px; line-height: 1.2; }
+    .brand span { font-size: 0.72rem; color: #ccc; }
+    nav { display: flex; align-items: center; gap: 14px; }
+    nav a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    nav a:hover { color: #ff9800; }
+    .cart-btn { background: #ff9800; color: #1a1412; border: none; padding: 8px 15px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 0.88rem; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(rgba(26,20,18,0.72), rgba(26,20,18,0.72)),
+                  url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 85px 20px;
+    }
+    .hero-badge { display: inline-block; background: rgba(255,152,0,0.2); border: 1px solid #ff9800; color: #ffb74d; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 12px; font-weight: 600; }
+    .hero h2 { font-size: 2.3rem; margin-bottom: 10px; line-height: 1.2; }
+    .hero p { color: #f0ece6; font-size: 1.05rem; margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn { display: inline-block; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; cursor: pointer; border: none; font-size: 0.95rem; margin: 4px; }
+    .btn-primary { background: #ff9800; color: #1a1412; }
+    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+    .btn-success { background: #2e7d32; color: #fff; }
+    .btn-danger { background: #c62828; color: #fff; }
+
+    /* Highlights Strip */
+    .highlights { background: #fff; display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 0.88rem; font-weight: 600; color: #444; }
+
+    /* Sections */
+    section { padding: 45px 20px; max-width: 1060px; margin: auto; }
+    .section-title { text-align: center; font-size: 1.8rem; color: #1a1412; margin-bottom: 6px; }
+    .section-sub { text-align: center; color: #666; font-size: 0.92rem; margin-bottom: 22px; }
+
+    /* Filters */
+    .filters { text-align: center; margin-bottom: 25px; }
+    .filter-btn { padding: 8px 18px; margin: 4px; border: 1px solid #ddd; background: #fff; border-radius: 25px; cursor: pointer; font-weight: 600; font-size: 0.88rem; color: #444; }
+    .filter-btn.active { background: #1a1412; color: #ff9800; border-color: #1a1412; }
+
+    /* Menu Grid */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+    .menu-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s ease; }
+    .menu-card:hover { transform: translateY(-4px); }
+    .menu-img { width: 100%; height: 180px; object-fit: cover; background: #eee; }
+    .menu-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .menu-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .menu-header h4 { font-size: 1.08rem; color: #1a1412; }
+    .price { font-weight: bold; color: #e65100; font-size: 1.05rem; white-space: nowrap; }
+    .badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; display: inline-block; margin-bottom: 6px; }
+    .veg { background: #e8f5e9; color: #2e7d32; }
+    .nonveg { background: #ffebee; color: #c62828; }
+    .dish-desc { font-size: 0.86rem; color: #666; margin-bottom: 14px; }
+    .add-btn { width: 100%; padding: 10px; background: #1a1412; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+    .add-btn:hover { background: #ff9800; color: #1a1412; }
+
+    /* Location Card */
+    .location-card { background: #fff; border-radius: 14px; padding: 30px 24px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .location-card p { margin: 10px 0; color: #444; font-size: 0.96rem; }
+
+    /* Modals */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; justify-content: center; align-items: center; padding: 15px; }
+    .modal { background: #fff; width: 100%; max-width: 450px; border-radius: 14px; padding: 22px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #444; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+    .qty-controls button { padding: 3px 10px; margin: 0 4px; border: 1px solid #ccc; background: #fafafa; cursor: pointer; border-radius: 4px; font-weight: bold; }
+    .total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: bold; margin: 16px 0; color: #1a1412; }
+    .checkout-form input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.92rem; }
+    .status-box { text-align: center; padding: 16px; border-radius: 8px; margin-top: 12px; }
+    .status-success { background: #e8f5e9; color: #2e7d32; }
+    .status-fail { background: #ffebee; color: #c62828; }
+
+    /* Footer */
+    footer { background: #1a1412; color: #ccc; text-align: center; padding: 22px 20px; margin-top: 30px; font-size: 0.88rem; }
+    footer a { color: #ff9800; text-decoration: none; font-weight: 600; }
+
+    /* Floating WhatsApp */
+    .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.25); font-size: 0.9rem; z-index: 150; }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 1.75rem; }
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <h1>Shalimar Kitchen</h1>
+      <span>Saidnagar, Laheriasarai, Darbhanga</span>
+    </div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Location</a>
+      <a href="admin.html">Admin</a>
+      <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-badge">North Indian • Mughlai • Indo-Chinese</div>
+    <h2>Authentic Taste in Darbhanga</h2>
+    <p>Freshly cooked dishes delivered hot or ready for quick takeaway. Order online directly with instant UPI / Card checkout.</p>
+    <a href="#menu" class="btn btn-primary">Explore Menu</a>
+    <a href="#contact" class="btn btn-outline">Find Us on Map</a>
+  </div>
+
+  <!-- Highlights -->
+  <div class="highlights">
+    <span>🍽️ Freshly Prepared</span>
+    <span>📍 Saidnagar, Laheriasarai</span>
+    <span>⚡ Instant UPI / Card Order</span>
+    <span>📞 +91 94729 21252</span>
+  </div>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h3 class="section-title">Our Signature Menu</h3>
+    <p class="section-sub">Choose your favorite Veg & Non-Veg dishes and add them to your cart.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All Dishes</button>
+      <button class="filter-btn" onclick="filterMenu('veg', this)">Veg Only</button>
+      <button class="filter-btn" onclick="filterMenu('nonveg', this)">Non-Veg</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- Contact / Location Section -->
+  <section id="contact">
+    <div class="location-card">
+      <h3 class="section-title">Visit Shalimar Kitchen</h3>
+      <p>
+        <strong>Address:</strong> Near Vishwakarma Mandir / TVS Agency,<br />
+        Saidnagar, Gudri Bazar, Laheriasarai, Darbhanga – 846001, Bihar
+      </p>
+      <p><strong>Timing:</strong> 11:00 AM – 11:30 PM (Open Daily)</p>
+      <p><strong>Phone:</strong> <a href="tel:+919472921252" style="color:#e65100; text-decoration:none; font-weight:bold;">+91 94729 21252</a></p>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Shalimar+Kitchen+Saidnagar+Laheriasarai+Darbhanga"
+        target="_blank"
+        class="btn btn-primary"
+        style="margin-top: 10px;"
+      >
+        📍 Google Maps par Raasta Dekhein
+      </a>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div class="overlay" id="cartOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Your Order Cart</h3>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total-row">
+        <span>Total Payable</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <div class="checkout-form" id="checkoutForm" style="display:none;">
+        <input type="text" id="custName" placeholder="Full Name" />
+        <input type="tel" id="custPhone" placeholder="Mobile Number (10 digits)" />
+        <button class="btn btn-primary" style="width:100%; margin:0;" onclick="openPaymentGateway()">Proceed to Pay (Test PG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test PG Modal -->
+  <div class="overlay" id="pgOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Test Payment Gateway</h3>
+        <button class="close-btn" onclick="closePG()">&times;</button>
+      </div>
+      <p style="font-size:0.9rem; color:#555; margin-bottom:10px;">
+        <strong>Merchant:</strong> Shalimar Kitchen<br />
+        <strong>Order ID:</strong> <span id="pgOrderId"></span><br />
+        <strong>Amount:</strong> <span id="pgAmount"></span>
+      </p>
+      <div id="pgActions" style="display:flex; gap:10px; margin-top:15px;">
+        <button class="btn btn-success" style="flex:1; margin:0;" onclick="simulatePayment('SUCCESS')">Simulate Success</button>
+        <button class="btn btn-danger" style="flex:1; margin:0;" onclick="simulatePayment('FAILED')">Simulate Fail</button>
+      </div>
+      <div id="pgStatus"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Shalimar Kitchen</strong> • Saidnagar, Laheriasarai, Darbhanga – 846001</p>
+    <p style="margin-top:6px;">
+      <a href="admin.html">Manage Menu (Admin Panel)</a> • Test Mode Demo Website
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919472921252?text=Hello%20Shalimar%20Kitchen,%20I%20want%20to%20place%20an%20order." class="whatsapp-float" target="_blank">
+    WhatsApp Order
+  </a>
+
+  <script>
+    const defaultDishes = [
+      {
+        id: 1,
+        name: "Paneer Butter Masala",
+        price: 240,
+        type: "veg",
+        desc: "Rich creamy tomato gravy with soft fresh paneer cubes.",
+        img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Dal Makhani",
+        price: 190,
+        type: "veg",
+        desc: "Slow-cooked black lentils finished with butter & cream.",
+        img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Chicken Dum Biryani",
+        price: 150,
+        type: "nonveg",
+        desc: "Aromatic long-grain basmati rice cooked with spiced chicken.",
+        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Chicken Tikka",
+        price: 260,
+        type: "nonveg",
+        desc: "Smoky tandoor-grilled boneless chicken with spices.",
+        img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Butter Naan",
+        price: 45,
+        type: "veg",
+        desc: "Soft clay-oven flatbread brushed generously with butter.",
+        img: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Sweet Lassi",
+        price: 80,
+        type: "veg",
+        desc: "Chilled thick creamy Punjabi yogurt drink.",
+        img: "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const fallbackImg = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+
+    // Admin Panel (localStorage) se data load karein
+    const dishes = JSON.parse(localStorage.getItem('salimar_menu')) || defaultDishes;
+
+    let cart = {};
+    let currentFilter = 'all';
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = '';
+      dishes
+        .filter(d => currentFilter === 'all' || d.type === currentFilter)
+        .forEach(d => {
+          const imgSrc = d.img && d.img.trim() !== '' ? d.img : fallbackImg;
+          grid.innerHTML += `
+            <div class="menu-card">
+              <img src="${imgSrc}" alt="${d.name}" class="menu-img" />
+              <div class="menu-body">
+                <div>
+                  <div class="menu-header">
+                    <h4>${d.name}</h4>
+                    <span class="price">₹${d.price}</span>
+                  </div>
+                  <span class="badge ${d.type}">${d.type === 'veg' ? 'VEG' : 'NON-VEG'}</span>
+                  <p class="dish-desc">${d.desc}</p>
+                </div>
+                <button class="add-btn" onclick="addToCart(${d.id})">Add to Cart</button>
+              </div>
+            </div>`;
+        });
+    }
+
+    function filterMenu(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let count = 0, total = 0;
+      const itemsDiv = document.getElementById('cartItems');
+      itemsDiv.innerHTML = '';
+
+      Object.keys(cart).forEach(id => {
+        const dish = dishes.find(d => d.id == id);
+        if (!dish) return;
+        const qty = cart[id];
+        count += qty;
+        total += dish.price * qty;
+        itemsDiv.innerHTML += `
+          <div class="cart-item">
+            <div>
+              <strong>${dish.name}</strong><br />
+              <small>₹${dish.price} each</small>
+            </div>
+            <div class="qty-controls">
+              <button onclick="changeQty(${dish.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button onclick="changeQty(${dish.id}, 1)">+</button>
+            </div>
+          </div>`;
+      });
+
+      if (count === 0) {
+        itemsDiv.innerHTML = '<p style="color:#666; text-align:center;">Your cart is empty.</p>';
+        document.getElementById('checkoutForm').style.display = 'none';
+      } else {
+        document.getElementById('checkoutForm').style.display = 'block';
+      }
+
+      document.getElementById('cartCount').innerText = count;
+      document.getElementById('cartTotal').innerText = `₹${total}`;
+    }
+
+    function openCart() { document.getElementById('cartOverlay').style.display = 'flex'; }
+    function closeCart() { document.getElementById('cartOverlay').style.display = 'none'; }
+
+    async function openPaymentGateway() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      if (!name || phone.length < 10) {
+        alert('Please enter your name and a valid 10-digit mobile number.');
+        return;
+      }
+
+      const totalText = document.getElementById('cartTotal').innerText;
+      const amount = Number(totalText.replace('₹', '').trim());
+
+      try {
+        const response = await fetch('http://localhost:3000/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, amount, items: cart })
+        });
+        const data = await response.json();
+
+        document.getElementById('pgOrderId').innerText = data.order_id;
+        document.getElementById('pgAmount').innerText = totalText;
+        document.getElementById('pgActions').style.display = 'flex';
+        document.getElementById('pgStatus').innerHTML = '';
+
+        closeCart();
+        document.getElementById('pgOverlay').style.display = 'flex';
+      } catch (err) {
+        alert('Backend se connect nahi hua! Check karein ki Terminal mein node server.js chal raha hai ya nahi.');
+      }
+    }
+  
+    function closePG() { document.getElementById('pgOverlay').style.display = 'none'; }
+
+    function simulatePayment(status) {
+      const statusDiv = document.getElementById('pgStatus');
+      const orderId = document.getElementById('pgOrderId').innerText;
+      document.getElementById('pgActions').style.display = 'none';
+
+      if (status === 'SUCCESS') {
+        cart = {};
+        updateCartUI();
+        statusDiv.innerHTML = `
+          <div class="status-box status-success">
+            <h4>Payment Successful!</h4>
+            <p>Auto-Return confirmed for <strong>${orderId}</strong>.<br/>Your order is being prepared at Shalimar Kitchen.</p>
+            <button class="btn btn-primary" style="margin-top:10px;" onclick="closePG()">Done</button>
+          </div>`;
+      } else {
+        statusDiv.innerHTML = `
+          <div class="status-box status-fail">
+            <h4>Payment Failed / Cancelled</h4>
+            <p>Order <strong>${orderId}</strong> was not completed.</p>
+            <button class="btn btn-primary" style="margin-top:10px;" onclick="openPaymentGateway()">Retry Payment</button>
+          </div>`;
+      }
+    }
+
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
