@@ -3,9 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Shalimar Kitchen Final Backend chal raha hai: http://localhost:${PORT}`);
-});
+
 const ORDERS_FILE = path.join(__dirname, 'orders.json');
 
 // File se purane orders padhna
